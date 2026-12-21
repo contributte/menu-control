@@ -15,6 +15,7 @@ use Contributte\MenuControl\UI\MenuComponentFactory;
 use Nette\DI\CompilerExtension;
 use Nette\DI\ContainerBuilder;
 use Nette\DI\Definitions\ServiceDefinition;
+use Nette\DI\Definitions\Statement;
 use Nette\Localization\Translator;
 use Nette\Schema\Expect;
 use Nette\Schema\Processor;
@@ -124,7 +125,11 @@ final class MenuExtension extends CompilerExtension
 				$itemFactory,
 				$loader,
 				$menuName,
-				$config->templates,
+				new Statement(TemplatePaths::class, [
+					$config->templates->menu,
+					$config->templates->breadcrumbs,
+					$config->templates->sitemap,
+				]),
 			])
 			->addSetup('init')
 			->setAutowired(false);
